@@ -153,8 +153,14 @@ Push to `main`. `.github/workflows/deploy.yml` builds and publishes `dist/`.
 In the repository settings, set **Pages → Build and deployment → Source** to
 **GitHub Actions** once.
 
-The build emits everything Pages needs: `404.html` (the SPA fallback, since
-Pages has no rewrite rules), `.nojekyll`, `robots.txt` and `sitemap.xml`.
+The build emits everything Pages needs: a real `index.html` per route,
+`404.html`, `.nojekyll`, `robots.txt` and `sitemap.xml`.
+
+**Adding a route means adding it to `ALL_ROUTES` in `vite.config.ts`** (and to
+`ROUTES` too, unless it should stay out of the sitemap). Pages has no rewrite
+rules: a path with no file behind it falls through to `404.html`, which renders
+correctly but answers HTTP 404. Browsers do not care, crawlers and link
+unfurlers do.
 
 ### The domain
 
@@ -189,5 +195,11 @@ Deploying to `username.github.io/repo` instead would need `domain: ""` and
 `index.html` carries the static title, description, OG and JSON-LD that link
 unfurlers read — they do not run JavaScript, so those tags have to be in the
 HTML. `components/Seo.tsx` then keeps the live document honest per route and per
-language. This is the one real trade-off of dropping SSR, and for a four-page
-personal site it is the right one.
+language.
+
+The per-route HTML files are byte-identical copies, so every route unfurls with
+the site-level title and card rather than its own. Fixing that means either
+rendering the routes at build time or patching the tags per file — worth doing
+if a specific page ever needs to be shared on its own, not before. This is the
+one real trade-off of dropping SSR, and for a four-page personal site it is the
+right one.
