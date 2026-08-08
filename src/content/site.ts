@@ -14,8 +14,8 @@ export const site = {
   role: l("Game & systems developer", "Разработчик игр и систем"),
   tagline: l("I kept going one layer deeper.", "Я всё время спускался на слой ниже."),
   taglineSub: l(
-    "Engines · C++ · Graphics · Online worlds · Everything under them",
-    "Движки · C++ · Графика · Онлайн-миры · И всё, что под ними",
+    "Engines · Graphics · Online worlds · Everything under them",
+    "Движки · Графика · Онлайн-миры · И всё, что под ними",
   ),
   heroNote: l(
     "Years of taking systems apart, running them in production, and eventually rebuilding them.",
