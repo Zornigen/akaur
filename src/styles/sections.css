@@ -375,37 +375,13 @@
 }
 
 /*
- * The only glitch on the site: ~360ms as a stage flips.
+ * There is no stage-flip effect here, by decision rather than omission.
  *
- * It belongs to the seam and to nothing else. Put it on .tf__frame and the
- * clip-path below stops reading as a broken line and starts reading as the
- * whole comparison collapsing — which is the one thing this section must never
- * do, since comparing the two pictures is its entire reason to exist.
+ * It was tried twice. On .tf__frame the clip-path collapsed both pictures to a
+ * band; moved onto the seam, the same keyframes made a 1px line blink. Either
+ * way it fired when the progress ruler ticked and drew the eye to the middle of
+ * a comparison. The seam follows --w and does nothing else.
  */
-.tf__seam[data-flip] {
-  animation: seamGlitch 0.36s steps(3, end) 1;
-}
-
-@keyframes seamGlitch {
-  0% {
-    transform: none;
-    opacity: 1;
-  }
-  33% {
-    transform: translate3d(-2px, 0, 0);
-    opacity: 0.7;
-    clip-path: inset(18% 0 42% 0);
-  }
-  66% {
-    transform: translate3d(2px, 0, 0);
-    opacity: 1;
-    clip-path: inset(56% 0 8% 0);
-  }
-  100% {
-    transform: none;
-    opacity: 1;
-  }
-}
 
 .tf__readout {
   display: grid;

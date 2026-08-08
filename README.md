@@ -144,8 +144,11 @@ a single frame under `prefers-reduced-motion`.
   listener and write CSS variables instead of re-rendering.
 - `prefers-reduced-motion` collapses both sticky sections into static layouts
   and freezes every canvas.
-- Glitch appears in exactly one place: the era seam in `Transformation`, for
-  ~360 ms as a stage flips.
+- Nothing on the site fires off a stage change in `Transformation`. A glitch
+  lived there twice — on the frame it collapsed both pictures, on the seam it
+  made the line blink — and both times it flashed while the reader was
+  comparing the two eras. If you add an effect there, it must not key off the
+  progress ruler.
 
 ## Deploying to GitHub Pages
 

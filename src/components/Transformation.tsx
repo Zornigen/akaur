@@ -11,9 +11,10 @@ const stages = whyRebuild.transitionStages;
 /**
  * Last Chaos → Unchaos.
  *
- * A scroll-driven wipe between the two eras. The seam is the only place on the
- * site allowed to glitch, and only for ~360ms as a stage flips — distortion as
- * punctuation, not as decoration.
+ * A scroll-driven wipe between the two eras. The only thing that moves is the
+ * seam, and it moves with the scroll — nothing on this section fires off a
+ * stage change. Comparing the two pictures is the whole point; anything that
+ * flashes at the moment the reader is comparing them works against it.
  */
 export function Transformation() {
   const track = useRef<HTMLDivElement>(null);
@@ -92,13 +93,12 @@ export function Transformation() {
                 <Plate plate={plates.unrealShot} tone="gold" />
               </div>
               {/*
-                Keyed so the glitch restarts on every stage change. It has to be
-                the seam and nothing above it: keying the frame would remount
-                both plates — tearing down and re-creating the two <img> the
-                whole section exists to compare — and the glitch's clip-path
-                would collapse the picture instead of breaking the line.
+                Deliberately inert on a stage change. The seam tracks --w and
+                nothing else: anything that fires when the progress ruler ticks
+                pulls the eye to the exact spot where the two pictures are being
+                compared, which is the one thing this section must not do.
               */}
-              <span className="tf__seam" key={s.key} data-flip aria-hidden="true" />
+              <span className="tf__seam" aria-hidden="true" />
             </div>
 
             <div className="tf__readout">
