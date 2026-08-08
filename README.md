@@ -87,8 +87,13 @@ To fill one:
 2. Set `src: "/media/unchaos-hero.mp4"` on that plate.
 3. For video keep `kind: "video"` — it renders muted, looping, `playsInline`.
 
-Slots: `unchaosHero`, `legacyShot`, `unrealShot`, `worldShot`, `uiShot`,
-`vfxShot`, `toolShot`.
+Filled: `seriousShot`, `omniShot`, `uiShot` — WebP under `public/media/`.
+Still waiting: `hardlcShot`, `unchaosHero`, `legacyShot`, `unrealShot`,
+`worldShot`, `unrealUiShot`, `vfxShot`, `toolShot`.
+
+`uiShot` is the **live client's** interface and `unrealUiShot` is the Unreal one.
+They are separate slots on purpose — the deep dive must not illustrate CommonUI
+work with a legacy screenshot.
 
 `legacyShot` and `unrealShot` are the two halves of the scroll wipe. Use the
 **same location in both** if you can — the comparison is the entire point of

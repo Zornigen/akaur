@@ -137,7 +137,7 @@ export const unchaos = {
         "CommonUI со слоем MVVM под ним: один менеджер окон, одна модель фокуса, один набор правил ввода. Инвентарь, тултипы, миникарта, карты и окна торговцев — одна и та же механика. Поэтому десятое окно стоит почти ничего, а сотое не станет частным случаем.",
       ),
       tags: ["CommonUI", "MVVM", "window manager", "tooltips", "minimap", "input routing"],
-      plate: "uiShot",
+      plate: "unrealUiShot",
     },
     {
       k: l("LOOK", "ОБЛИК"),

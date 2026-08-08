@@ -136,9 +136,6 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="shell" data-reveal>
-          <Plate plate={plates.asciiShot} tone="cold" />
-        </div>
 
         <div className="shell" data-reveal>
           <DepthPanels />

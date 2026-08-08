@@ -118,30 +118,26 @@ export type PlateData = {
 export const plates: Record<string, PlateData> = {
   seriousShot: {
     id: "SERIOUS ENGINE SCREENSHOT",
-    label: l("Serious Engine — editor or wireframe", "Serious Engine — редактор или каркас"),
+    label: l(
+      "SeriousSkaStudio — the engine's own model editor",
+      "SeriousSkaStudio — родной редактор моделей движка",
+    ),
     hint: l(
       "Editor viewport, debug geometry or a wireframe view. The era should be obvious.",
       "Вьюпорт редактора, отладочная геометрия или каркас. Эпоха должна считываться сразу.",
     ),
-    ratio: "16 / 10",
-  },
-  asciiShot: {
-    id: "RENDERER BEFORE / AFTER",
-    label: l("Stock DX8.1b vs current DX9 + HLSL", "Сток DX8.1b против нынешнего DX9 + HLSL"),
-    hint: l(
-      "Same scene in the stock client and in yours. The migration is invisible in words and obvious in a screenshot.",
-      "Одна сцена в стоковом клиенте и в твоём. На словах миграция незаметна, на скриншоте очевидна.",
-    ),
-    ratio: "16 / 10",
+    ratio: "16 / 9",
+    src: "/media/serious-ska-studio.webp",
   },
   omniShot: {
     id: "OMNICHAOS SCREENSHOT",
-    label: l("OmniChaos — the earlier site or world", "OmniChaos — старый сайт или мир"),
+    label: l("OmniChaos — an open-world fight", "OmniChaos — бой в открытом мире"),
     hint: l(
       "An old page from omnichaos.com, or in-game from that period. Period-accurate is better than pretty.",
       "Старая страница omnichaos.com или скриншот из игры тех лет. Достоверность важнее красоты.",
     ),
-    ratio: "16 / 10",
+    ratio: "16 / 9",
+    src: "/media/omnichaos-world.webp",
   },
   hardlcShot: {
     id: "HARDLC SCREENSHOT",
@@ -189,14 +185,29 @@ export const plates: Record<string, PlateData> = {
     ),
     ratio: "21 / 9",
   },
+  /** The live client's interface — the first of the two rebuilds. */
   uiShot: {
     id: "UI SCREENSHOT",
-    label: l("In-game interface", "Игровой интерфейс"),
+    label: l(
+      "HardLC — the interface, rebuilt window by window",
+      "HardLC — интерфейс, переделанный окно за окном",
+    ),
     hint: l(
       "Inventory, tooltips, minimap. Show density handled well.",
       "Инвентарь, тултипы, миникарта. Покажи, что плотность под контролем.",
     ),
-    ratio: "16 / 10",
+    ratio: "16 / 9",
+    src: "/media/hardlc-interface.webp",
+  },
+  /** The second rebuild. Must not reuse the legacy shot — different engine. */
+  unrealUiShot: {
+    id: "UNCHAOS UI SCREENSHOT",
+    label: l("Unchaos — the interface in Unreal", "Unchaos — интерфейс на Unreal"),
+    hint: l(
+      "CommonUI + MVVM in the new client. Same density, same familiar placement, new machinery.",
+      "CommonUI + MVVM в новом клиенте. Та же плотность, те же привычные места, новая механика.",
+    ),
+    ratio: "16 / 9",
   },
   vfxShot: {
     id: "VFX / NIAGARA SCREENSHOT",
