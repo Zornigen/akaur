@@ -19,7 +19,6 @@ export function Transformation() {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
-  const [flip, setFlip] = useState(0);
   const [reduced, setReduced] = useState(false);
   const t = useT();
 
@@ -52,7 +51,6 @@ export function Transformation() {
       if (idx !== last) {
         last = idx;
         setI(idx);
-        setFlip((f) => f + 1);
       }
     };
 
@@ -86,14 +84,21 @@ export function Transformation() {
               </p>
             </div>
 
-            <div className="tf__frame" key={flip} data-flip>
+            <div className="tf__frame">
               <div className="tf__era tf__era--old">
                 <Plate plate={plates.legacyShot} tone="cold" />
               </div>
               <div className="tf__era tf__era--new">
                 <Plate plate={plates.unrealShot} tone="gold" />
               </div>
-              <span className="tf__seam" aria-hidden="true" />
+              {/*
+                Keyed so the glitch restarts on every stage change. It has to be
+                the seam and nothing above it: keying the frame would remount
+                both plates — tearing down and re-creating the two <img> the
+                whole section exists to compare — and the glitch's clip-path
+                would collapse the picture instead of breaking the line.
+              */}
+              <span className="tf__seam" key={s.key} data-flip aria-hidden="true" />
             </div>
 
             <div className="tf__readout">

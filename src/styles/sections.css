@@ -374,29 +374,36 @@
   margin-block-start: 1rem;
 }
 
-/* the only glitch on the site: ~360ms as a stage flips */
-.tf__frame[data-flip] {
+/*
+ * The only glitch on the site: ~360ms as a stage flips.
+ *
+ * It belongs to the seam and to nothing else. Put it on .tf__frame and the
+ * clip-path below stops reading as a broken line and starts reading as the
+ * whole comparison collapsing — which is the one thing this section must never
+ * do, since comparing the two pictures is its entire reason to exist.
+ */
+.tf__seam[data-flip] {
   animation: seamGlitch 0.36s steps(3, end) 1;
 }
 
 @keyframes seamGlitch {
   0% {
-    filter: none;
     transform: none;
+    opacity: 1;
   }
   33% {
-    filter: contrast(1.25) saturate(0.7);
     transform: translate3d(-2px, 0, 0);
+    opacity: 0.7;
     clip-path: inset(18% 0 42% 0);
   }
   66% {
-    filter: contrast(0.9);
     transform: translate3d(2px, 0, 0);
+    opacity: 1;
     clip-path: inset(56% 0 8% 0);
   }
   100% {
-    filter: none;
     transform: none;
+    opacity: 1;
   }
 }
 
