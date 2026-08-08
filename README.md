@@ -1,0 +1,178 @@
+# alexkaur — personal site
+
+React + Vite + TypeScript. No SSR, no backend, no CSS framework, no animation
+library. Three runtime dependencies: `react`, `react-dom`, `react-router-dom`.
+Builds to a static `dist/` and deploys to GitHub Pages.
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # typecheck + static build into dist/
+npm run preview  # serve dist/ locally
+```
+
+## Routes
+
+| Route       | What it is                                                                                     |
+| ----------- | ---------------------------------------------------------------------------------------------- |
+| `/`         | The career, in order: hero → 01 Serious Engine → 02 graphics experiments → 03 OmniChaos → 04 HardLC → 05 experience → 06 the chain → 07 the stack → 08 why rebuild → 09 Unchaos → 10 today → position → end. |
+| `/unchaos`  | Deep dive: why a separate product rather than a successor to HardLC, the kept/changed ledger, what carried over from the live game, where the work went. Assumes `/` was read first. |
+| `/systems`  | Selected engineering stories, collapsed by default.                                              |
+| `/wishlist` | Birthday wishlist. `noindex`, and excluded from the sitemap.                                     |
+
+## The narrative rule
+
+Unchaos is the **climax**, never the premise. The visitor should already know
+that this person has been inside engines, graphics, live servers and
+infrastructure for years before Unreal Engine is mentioned at all — otherwise
+the rebuild reads as a first project instead of a conclusion.
+
+Sections carry `data-era`, and the accent colour drifts with the story: cold
+steel (someone else's engine) → pale lab → amber early web → ember production →
+gold present day. The backdrop canvas uses the same five stops, so the whole
+page warms up as the career progresses. If you add a section, give it an era.
+
+## Two languages
+
+English and Russian, switched in the header, remembered in `localStorage`, and
+guessed from `navigator.language` on a first visit. There is no `/ru` route —
+the language is a preference, not a URL.
+
+Every visible string is a pair:
+
+```ts
+import { l } from "@/i18n";
+
+head: l("I build online games.", "Я делаю онлайн-игры."),
+```
+
+Components resolve them with `const t = useT()` and `{t(someString)}`.
+`**bold**` and `*italic*` work inside any copy string; `\n` in a headline
+becomes a line break.
+
+Adding a third language means widening the `Lang` union in `src/i18n/index.tsx`
+and adding a key to every `l()` — deliberately tedious, so nothing goes
+untranslated by accident.
+
+## Editing content
+
+**No user-facing text lives in a component.** All of it is under `src/content`:
+
+| File                      | Contains                                                        |
+| ------------------------- | --------------------------------------------------------------- |
+| `content/site.ts`         | Name, tagline, email, status board, asset slots.                 |
+| `content/story.ts`        | Every sentence on the main page, in narrative order.             |
+| `content/journey.ts`      | The chain: each problem and the layer it forced open.            |
+| `content/stack.ts`        | The twelve layers of the byte → player spine.                    |
+| `content/unchaos.ts`      | `/unchaos` — ledger, pillars, systems, timeline.                 |
+| `content/systems.ts`      | `/systems` — the stories.                                        |
+| `content/wishlist.ts`     | `/wishlist` — items, categories, want levels.                    |
+| `content/seo.ts`          | Per-route `<title>` and description.                             |
+| `i18n/ui.ts`              | Interface labels: nav, buttons, captions, aria strings.          |
+
+### Project status
+
+`status` in `content/site.ts` drives section 09 and the `/unchaos` header.
+Update `headline`, `window` and `lines` as Unchaos moves.
+
+## Replacing the placeholders
+
+Asset slots are declared in `plates` at the bottom of `content/site.ts`. Until a
+`src` is set, `<Plate>` renders a marked placeholder. No stock imagery is ever
+substituted.
+
+To fill one:
+
+1. Drop the file in `public/media/` (e.g. `public/media/unchaos-hero.mp4`).
+2. Set `src: "/media/unchaos-hero.mp4"` on that plate.
+3. For video keep `kind: "video"` — it renders muted, looping, `playsInline`.
+
+Slots: `unchaosHero`, `legacyShot`, `unrealShot`, `worldShot`, `uiShot`,
+`vfxShot`, `toolShot`.
+
+`legacyShot` and `unrealShot` are the two halves of the scroll wipe. Use the
+**same location in both** if you can — the comparison is the entire point of
+that section.
+
+`public/og.svg` is the social card and `public/icon.svg` the favicon. Both are
+hand-drawn SVG; replace them when there is real key art.
+
+## Wishlist items
+
+```ts
+{
+  id: "monitor",                    // unique, any string
+  name: l("…", "…"),
+  comment: l("…", "…"),             // your voice, one or two sentences
+  price: "≈ €550",                  // free text — any currency
+  link: "https://…",                // optional; without it the card shows no link row
+  want: 3,                          // 1 would be nice · 2 yes please · 3 actively thinking about it
+  category: "tech",                 // an id from `categories`
+  image: "/media/wish/x.jpg",       // optional; falls back to a monogram tile
+  state: "reserved",                // optional: "reserved" | "gifted" — dims the card, hides the link
+}
+```
+
+No database. Reservation is a flag you flip in the file.
+
+## The backdrop
+
+`components/Backdrop.tsx` is one fixed canvas behind every page. It draws a
+perspective wireframe that reads as a landscape at the top of the document and
+flattens into an engine grid as you descend; the accent drifts ember → steel →
+gold with scroll depth, and a few pulses travel toward the viewer once you are
+past the hero.
+
+It is the only always-on animation on the site: one rAF loop, DPR capped,
+geometry halved on coarse pointers, parked when the tab is hidden, and frozen on
+a single frame under `prefers-reduced-motion`.
+
+## Motion notes
+
+- One `IntersectionObserver` drives every reveal (`components/ScrollFX.tsx`).
+  It also reveals anything a fast flick carried past the viewport, so nothing
+  can get stranded invisible.
+- Wipe-up headings put their clip on an inner `.maskline` span, never on the
+  observed element — a clipped element reports zero intersection area and would
+  never reveal. See `components/Reveal.tsx`.
+- `StackSpine` and `Transformation` each run their own rAF-throttled scroll
+  listener and write CSS variables instead of re-rendering.
+- `prefers-reduced-motion` collapses both sticky sections into static layouts
+  and freezes every canvas.
+- Glitch appears in exactly one place: the era seam in `Transformation`, for
+  ~360 ms as a stage flips.
+
+## Deploying to GitHub Pages
+
+Push to `main`. `.github/workflows/deploy.yml` builds and publishes `dist/`.
+In the repository settings, set **Pages → Build and deployment → Source** to
+**GitHub Actions** once.
+
+The build emits everything Pages needs: `404.html` (the SPA fallback, since
+Pages has no rewrite rules), `.nojekyll`, `robots.txt` and `sitemap.xml`.
+
+### The domain
+
+`site.config.json` at the repo root is the single source of truth:
+
+```json
+{ "url": "https://alexkaur.dev", "domain": "" }
+```
+
+- `url` feeds canonical links, OG tags, JSON-LD and the sitemap. It is currently
+  a **placeholder** — change it to the real origin before going public.
+- `domain` stays empty until a custom domain is bought and its DNS points at
+  GitHub Pages. Set it to the bare host (`alexkaur.dev`) and the build starts
+  emitting `dist/CNAME`. Writing a CNAME for a domain you do not control breaks
+  the Pages deployment, which is why it is opt-in.
+
+Deploying to `username.github.io/repo` instead of a custom domain also needs
+`base: "/repo/"` in `vite.config.ts`.
+
+## SEO without a server
+
+`index.html` carries the static title, description, OG and JSON-LD that link
+unfurlers read — they do not run JavaScript, so those tags have to be in the
+HTML. `components/Seo.tsx` then keeps the live document honest per route and per
+language. This is the one real trade-off of dropping SSR, and for a four-page
+personal site it is the right one.

@@ -1,0 +1,679 @@
+/* ==========================================================================
+   INNER PAGES — /unchaos · /systems · /wishlist
+   ========================================================================== */
+
+.page-hero {
+  position: relative;
+  padding-block: clamp(8rem, 22vh, 14rem) clamp(3rem, 9vh, 6rem);
+  border-block-end: 1px solid var(--rule);
+  overflow: clip;
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: clamp(60px, 8vw, 120px) 100%;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
+  mask-image: linear-gradient(180deg, #000, transparent 70%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.page-hero--gold {
+  background: radial-gradient(75% 90% at 12% 0%, var(--gold-lo), transparent 62%);
+}
+
+.page-hero--wish {
+  background: radial-gradient(70% 90% at 85% 10%, var(--ember-lo), transparent 60%);
+}
+
+.page-hero .shell {
+  position: relative;
+}
+
+.page-hero__title {
+  font-size: clamp(3.2rem, 13vw, 12rem);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  font-weight: 500;
+  margin-block: clamp(1rem, 3vh, 2rem) clamp(1.2rem, 3vh, 2rem);
+}
+
+/*
+ * The gradient goes on .maskline, not on the heading: the mask layer is
+ * promoted while it animates, and a background clipped to text on the parent
+ * does not survive that promotion.
+ */
+.page-hero__title--gold .maskline {
+  background: linear-gradient(115deg, var(--fg) 35%, var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.page-hero__lede {
+  font-size: clamp(1.2rem, 2.7vw, 2rem);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--fg-mute);
+  max-width: 34ch;
+}
+
+.page-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  margin-block-start: clamp(1.5rem, 4vh, 2.6rem);
+  color: var(--fg-faint);
+  max-width: 60ch;
+}
+
+/* ==========================================================================
+   LEDGER — kept / changed
+   ========================================================================== */
+
+.ledger__head {
+  margin-block: clamp(1.2rem, 4vh, 2.4rem) clamp(2rem, 6vh, 3.6rem);
+  max-width: 16ch;
+}
+
+.ledger {
+  display: grid;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+@media (min-width: 820px) {
+  .ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ledger__side {
+  background: var(--ink-1);
+  padding: clamp(1.4rem, 3vw, 2.6rem);
+}
+
+.ledger__side header {
+  border-block-end: 1px solid var(--rule);
+  padding-block-end: 1rem;
+  margin-block-end: 1.4rem;
+}
+
+.ledger__side[data-side="keep"] h3 {
+  color: var(--gold);
+}
+
+.ledger__side[data-side="change"] h3 {
+  color: var(--ember);
+}
+
+.ledger__note {
+  color: var(--fg-dim);
+  font-size: var(--t-small);
+  margin-block-start: 0.5rem;
+}
+
+.ledger__side ul {
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.ledger__side li {
+  position: relative;
+  padding-inline-start: 1.6rem;
+  color: var(--fg-mute);
+  font-size: var(--t-body);
+  line-height: 1.45;
+}
+
+.ledger__side li::before {
+  position: absolute;
+  inset-inline-start: 0;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  top: 0.25em;
+}
+
+.ledger__side[data-side="keep"] li::before {
+  content: "keep";
+  content: "◆";
+  color: var(--gold);
+}
+
+.ledger__side[data-side="change"] li::before {
+  content: "✕";
+  color: var(--ember);
+}
+
+/* ==========================================================================
+   PILLARS
+   ========================================================================== */
+
+.pillar {
+  padding-block: clamp(3rem, 9vh, 6rem);
+  border-block-start: 1px solid var(--rule);
+}
+
+.pillar:first-of-type {
+  margin-block-start: clamp(2rem, 6vh, 3.5rem);
+}
+
+.pillar__grid {
+  display: grid;
+  gap: clamp(1.6rem, 4vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .pillar__grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  .pillar[data-flip] .pillar__text {
+    order: 2;
+  }
+}
+
+.pillar__title {
+  margin-block: 0.7rem 1rem;
+  max-width: 16ch;
+}
+
+.pillar__body {
+  color: var(--fg-mute);
+  max-width: 48ch;
+}
+
+.pillar__tags {
+  margin-block-start: 1.6rem;
+}
+
+.pillar__tags li {
+  list-style: none;
+}
+
+/* ==========================================================================
+   CARRIED OVER — the three things that earned the trip
+   ========================================================================== */
+
+.carried {
+  display: grid;
+  gap: 1px;
+  margin-block-start: clamp(2.5rem, 6vh, 4rem);
+  background: var(--rule);
+  border-block: 1px solid var(--rule);
+}
+
+@media (min-width: 900px) {
+  .carried {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.carried__item {
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+  padding: clamp(1.3rem, 2.6vw, 2.2rem);
+  background: var(--panel);
+  animation: liftIn 0.6s var(--ease) both;
+  animation-delay: var(--rd, 0ms);
+}
+
+.carried__item p {
+  color: var(--fg-mute);
+  font-size: var(--t-small);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   PROJECT LINKS — only rendered when the config switch is on
+   ========================================================================== */
+
+.projlinks {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: clamp(2rem, 5vh, 3rem);
+  border-block-start: 1px solid var(--rule);
+  padding-block-start: 1.4rem;
+}
+
+.projlinks ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+}
+
+/* ==========================================================================
+   TIMELINE
+   ========================================================================== */
+
+.timeline {
+  list-style: none;
+  margin-block: clamp(2rem, 6vh, 3.5rem) 0;
+  border-block-start: 1px solid var(--rule);
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.3rem 2rem;
+  padding-block: 1.3rem;
+  border-block-end: 1px solid var(--rule);
+}
+
+@media (min-width: 760px) {
+  .timeline li {
+    grid-template-columns: 9rem 14rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+.timeline__y {
+  color: var(--ember);
+  font-size: var(--t-micro);
+  letter-spacing: 0.14em;
+}
+
+.timeline__t {
+  font-size: var(--t-h3);
+  letter-spacing: -0.02em;
+}
+
+.timeline__d {
+  color: var(--fg-mute);
+  font-size: var(--t-small);
+}
+
+/* ==========================================================================
+   STORIES — progressive disclosure
+   ========================================================================== */
+
+.stories {
+  list-style: none;
+  border-block-start: 1px solid var(--rule-2);
+}
+
+.stories > li {
+  border-block-end: 1px solid var(--rule);
+}
+
+.story__summary {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) 1.6rem;
+  gap: 0 1rem;
+  align-items: start;
+  padding-block: clamp(1.4rem, 3vh, 2.2rem);
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.35s var(--ease);
+}
+
+.story__summary::-webkit-details-marker {
+  display: none;
+}
+
+.story__summary:hover {
+  background: linear-gradient(90deg, rgba(236, 234, 229, 0.022), transparent 70%);
+}
+
+.story__n {
+  color: var(--fg-faint);
+  padding-block-start: 0.5em;
+  transition: color 0.35s var(--ease);
+}
+
+.story[open] .story__n {
+  color: var(--ember);
+}
+
+.story__head {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.story__domain {
+  color: var(--fg-dim);
+}
+
+.story__title {
+  color: var(--fg);
+  max-width: 26ch;
+}
+
+.story__hook {
+  color: var(--fg-mute);
+  font-size: var(--t-small);
+  line-height: 1.55;
+  max-width: 62ch;
+}
+
+.story__mark {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  margin-block-start: 0.7em;
+  justify-self: end;
+}
+
+.story__mark::before,
+.story__mark::after {
+  content: "";
+  position: absolute;
+  background: var(--fg-dim);
+  transition:
+    transform 0.4s var(--ease),
+    background 0.35s var(--ease);
+}
+
+.story__mark::before {
+  inset: 6px 0 auto 0;
+  height: 1px;
+}
+
+.story__mark::after {
+  inset: 0 auto 0 6px;
+  width: 1px;
+}
+
+.story[open] .story__mark::after {
+  transform: scaleY(0);
+}
+
+.story[open] .story__mark::before {
+  background: var(--ember);
+}
+
+.story__detail {
+  display: grid;
+  gap: 1.6rem;
+  padding: 0 0 clamp(2rem, 4vh, 3rem) 3.6rem;
+  max-width: 74ch;
+  animation: liftIn 0.55s var(--ease) both;
+}
+
+@media (max-width: 640px) {
+  .story__detail {
+    padding-inline-start: 0;
+  }
+}
+
+.story__prose p {
+  font-size: var(--t-small);
+  line-height: 1.68;
+}
+
+.story__stack li {
+  list-style: none;
+}
+
+/* ==========================================================================
+   WISHLIST
+   ========================================================================== */
+
+.wishpage {
+  --ember: #d98b4a;
+}
+
+.wish__lines {
+  margin-block: 0 1.6rem;
+  font-size: var(--t-lead);
+  color: var(--fg);
+  max-width: 40ch;
+  line-height: 1.35;
+}
+
+.wish__lines p {
+  margin-block-end: 0.15em;
+}
+
+.wish__rules {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+  margin-block-start: clamp(1.8rem, 5vh, 3rem);
+  border-block-start: 1px solid var(--rule);
+  padding-block-start: 1.2rem;
+  text-transform: none;
+  letter-spacing: 0.03em;
+  font-size: 0.72rem;
+  color: var(--fg-dim);
+  max-width: 62ch;
+}
+
+.wish__rules li {
+  position: relative;
+  padding-inline-start: 1.2rem;
+}
+
+.wish__rules li::before {
+  content: "→";
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--ember);
+}
+
+.wish__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-end: clamp(2rem, 5vh, 3rem);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  border: 1px solid var(--rule-2);
+  padding: 0.42rem 0.7rem;
+  transition:
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    background 0.3s var(--ease);
+}
+
+.chip:hover {
+  color: var(--fg);
+  border-color: var(--rule-3);
+}
+
+.chip[data-on] {
+  color: var(--ink);
+  background: var(--ember);
+  border-color: var(--ember);
+}
+
+.chip__n {
+  opacity: 0.55;
+}
+
+.wish__grid {
+  list-style: none;
+  display: grid;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+@media (min-width: 640px) {
+  .wish__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .wish__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.wish {
+  position: relative;
+  background: var(--ink-1);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  transition: background 0.4s var(--ease);
+}
+
+.wish:hover {
+  background: var(--ink-2);
+}
+
+.wish[data-state] {
+  opacity: 0.5;
+}
+
+.wish__thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(100% 120% at 50% 120%, var(--ember-lo), transparent 65%),
+    var(--ink-2);
+  border-block-end: 1px solid var(--rule);
+}
+
+.wish__thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wish__glyph {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 7vw, 4.6rem);
+  line-height: 1;
+  color: var(--fg-faint);
+  user-select: none;
+}
+
+.wish__cat {
+  position: absolute;
+  inset: 0.7rem auto auto 0.8rem;
+  color: var(--fg-dim);
+  font-size: 0.6rem;
+  border: 1px solid var(--rule-2);
+  padding: 0.2rem 0.42rem;
+  background: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+
+.wish__stamp {
+  position: absolute;
+  inset: auto 0.8rem 0.7rem auto;
+  color: var(--ember);
+  border: 1px solid var(--ember);
+  padding: 0.2rem 0.45rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+}
+
+.wish__body {
+  padding: clamp(1rem, 2vw, 1.4rem);
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+}
+
+.wish__name {
+  font-size: 1.02rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--fg);
+}
+
+.wish__comment {
+  color: var(--fg-mute);
+  font-size: var(--t-small);
+  line-height: 1.55;
+}
+
+.wish__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem clamp(1rem, 2vw, 1.4rem);
+  border-block-start: 1px solid var(--rule);
+}
+
+.wish__want {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--fg-dim);
+}
+
+.wish__want .mono {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+}
+
+.wish__pips {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.wish__pips span {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--fg-faint);
+}
+
+.wish__pips span[data-on] {
+  background: var(--ember);
+}
+
+.wish__price {
+  color: var(--fg-mute);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.wish__link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem clamp(1rem, 2vw, 1.4rem);
+  border-block-start: 1px solid var(--rule);
+  color: var(--fg-dim);
+  transition:
+    color 0.3s var(--ease),
+    background 0.3s var(--ease);
+}
+
+.wish__link:hover {
+  color: var(--fg);
+  background: var(--ember-lo);
+}
+
+.wish__end {
+  display: grid;
+  gap: 2rem;
+  border-block-start: 1px solid var(--rule);
+  padding-block-start: clamp(2rem, 5vh, 3rem);
+}
+
+.wish__end .serif {
+  font-size: clamp(1.3rem, 3vw, 2.1rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  max-width: 28ch;
+}

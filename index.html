@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#08090b" />
+    <meta name="color-scheme" content="dark" />
+
+    <title>Alex Kaur — I kept going one layer deeper.</title>
+    <meta
+      name="description"
+      content="Years spent going down the stack: engine internals and custom formats, a renderer migrated underneath a live game, the servers and infrastructure behind it — and now a new world built on Unreal Engine 5."
+    />
+    <meta name="author" content="Alex Kaur" />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alex Kaur" />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:title" content="Alex Kaur — I kept going one layer deeper." />
+    <meta
+      property="og:description"
+      content="Engine internals, graphics, a live MMORPG running across three regions, and the whole stack underneath it."
+    />
+    <meta property="og:image" content="__SITE_URL__/og.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alex Kaur — I kept going one layer deeper." />
+    <meta
+      name="twitter:description"
+      content="Engine internals, graphics, online worlds, and the whole stack underneath them."
+    />
+    <meta name="twitter:image" content="__SITE_URL__/og.svg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Alex Kaur",
+        "jobTitle": "Game & systems developer",
+        "url": "__SITE_URL__/",
+        "email": "mailto:zornigen@gmail.com",
+        "description": "Works across the whole stack of online games: engine internals and custom formats, rendering, multiplayer, Linux infrastructure and the web ecosystem around them.",
+        "knowsAbout": [
+          "C++",
+          "Unreal Engine 5",
+          "Game engine architecture",
+          "Real-time rendering",
+          "HLSL",
+          "Multiplayer networking",
+          "Linux server administration",
+          "CDN and patch distribution",
+          "Web development"
+        ]
+      }
+    </script>
+
+    <!-- Resolve language before first paint so nothing flashes in the wrong one. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("ak.lang");
+          var lang = saved === "ru" || saved === "en" ? saved : /^ru\b/i.test(navigator.language || "") ? "ru" : "en";
+          document.documentElement.lang = lang;
+          document.documentElement.dataset.lang = lang;
+        } catch (e) {
+          document.documentElement.lang = "en";
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <style>
+        [data-reveal] { opacity: 1 !important; transform: none !important; }
+        .maskline { clip-path: none !important; }
+      </style>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

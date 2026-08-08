@@ -1,0 +1,7 @@
+{
+  "url": "https://alexkaur.dev",
+  "domain": "",
+  "showPublicHardLCLink": true,
+  "showPublicUnchaosLink": false,
+  "_comment": "url — the public origin, no trailing slash. Used for canonical links, OG tags and the sitemap. domain — set this to the bare custom domain (e.g. \"alexkaur.dev\") once it is bought and pointed at GitHub Pages; the build then emits dist/CNAME. Leave it empty while there is no domain, an incorrect CNAME breaks Pages. showPublicUnchaosLink — same idea for unchaos.net, off until the project is officially announced. showPublicHardLCLink — one switch for every outbound link to hardlc.com on the site; the project is still described either way, only the clickable association disappears."
+}

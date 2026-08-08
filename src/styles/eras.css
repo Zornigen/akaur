@@ -1,0 +1,631 @@
+/* ==========================================================================
+   ERAS — the site warms up as the story moves forward.
+   Cold steel (someone else's engine) → pale lab → amber early web →
+   ember production → gold present day. Sections declare `data-era`, everything
+   inside them reads the accent from --era.
+   ========================================================================== */
+
+[data-era] {
+  --era: var(--ember);
+}
+
+[data-era="engine"] {
+  --era: #7e9cab;
+  --era-lo: rgba(126, 156, 171, 0.11);
+}
+
+[data-era="lab"] {
+  --era: #a3bab6;
+  --era-lo: rgba(163, 186, 182, 0.1);
+}
+
+[data-era="early"] {
+  --era: #c9903f;
+  --era-lo: rgba(201, 144, 63, 0.11);
+}
+
+[data-era="live"] {
+  --era: #d0703c;
+  --era-lo: rgba(208, 112, 60, 0.12);
+}
+
+[data-era="bridge"] {
+  --era: #a5836a;
+  --era-lo: rgba(165, 131, 106, 0.1);
+}
+
+[data-era="modern"] {
+  --era: #cba76a;
+  --era-lo: rgba(203, 167, 106, 0.13);
+}
+
+.era {
+  color: var(--era);
+}
+
+/* the section number takes the era colour, so the rail visibly drifts */
+[data-era] .secno__n {
+  color: var(--era);
+}
+
+[data-era] .tag:hover {
+  border-color: var(--era);
+  color: var(--fg);
+}
+
+/* a hairline at the top of each era-tagged section, tinted and fading out */
+.section[data-era]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--era), transparent 42%);
+  opacity: 0.5;
+}
+
+.gap-top {
+  margin-block-start: clamp(1.6rem, 4vh, 2.6rem);
+}
+
+/* ==========================================================================
+   02 — LAB LIST
+   ========================================================================== */
+
+.lab {
+  list-style: none;
+  display: grid;
+  gap: 1px;
+  margin-block-start: clamp(2rem, 5vh, 3.5rem);
+  background: var(--rule);
+  border-block: 1px solid var(--rule);
+}
+
+@media (min-width: 720px) {
+  .lab {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .lab {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.lab li {
+  display: grid;
+  gap: 0.35rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: var(--panel);
+  animation: liftIn 0.6s var(--ease) both;
+  animation-delay: var(--rd, 0ms);
+}
+
+.lab__k {
+  color: var(--era);
+  letter-spacing: 0.16em;
+}
+
+.lab__v {
+  color: var(--fg-mute);
+  font-size: var(--t-small);
+}
+
+/* ==========================================================================
+   03 — LINEAGE (OmniChaos → … → Unchaos)
+   ========================================================================== */
+
+.credits {
+  display: grid;
+  gap: 0.9rem;
+  margin-block-start: clamp(2.5rem, 6vh, 3.5rem);
+  border-block-start: 1px solid var(--rule);
+  padding-block-start: 1.2rem;
+}
+
+.credits__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+}
+
+.credits__list li {
+  position: relative;
+  color: var(--fg);
+  font-size: var(--t-h3);
+  letter-spacing: -0.02em;
+  padding-inline-start: 1rem;
+}
+
+.credits__list li::before {
+  content: "";
+  position: absolute;
+  inset: 0.62em auto auto 0;
+  width: 5px;
+  height: 5px;
+  background: var(--era);
+  transform: rotate(45deg);
+}
+
+.roles__label {
+  margin-block-start: clamp(2rem, 5vh, 3rem);
+}
+
+.lineage__label {
+  margin-block: clamp(2.5rem, 7vh, 4rem) 1.2rem;
+}
+
+.lineage {
+  list-style: none;
+  display: grid;
+  gap: 0;
+  border-block-start: 1px solid var(--rule);
+}
+
+.lineage li {
+  position: relative;
+  padding: 1rem 0 1rem 2.4rem;
+  border-block-end: 1px solid var(--rule);
+  color: var(--fg-mute);
+  font-size: var(--t-body);
+  animation: liftIn 0.6s var(--ease) both;
+  animation-delay: var(--rd, 0ms);
+}
+
+.lineage li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.45rem;
+  inset-block: 0;
+  width: 1px;
+  background: var(--rule-2);
+}
+
+.lineage li:first-child::before {
+  inset-block-start: 50%;
+}
+
+.lineage li:last-child::before {
+  inset-block-end: 50%;
+}
+
+.lineage li::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(1rem + 0.55em);
+  inset-inline-start: 0.2rem;
+  width: 6px;
+  height: 6px;
+  background: var(--fg-faint);
+  transform: rotate(45deg);
+}
+
+.lineage li[data-major] {
+  color: var(--fg);
+  font-size: var(--t-h3);
+  letter-spacing: -0.02em;
+}
+
+.lineage li[data-major]::after {
+  background: var(--era);
+  box-shadow: 0 0 12px var(--era);
+}
+
+/* ==========================================================================
+   04 — HARDLC
+   ========================================================================== */
+
+.hardlc {
+  background: radial-gradient(80% 55% at 88% 6%, var(--era-lo), transparent 62%);
+}
+
+.livebar {
+  display: grid;
+  gap: 1.2rem 2rem;
+  align-items: center;
+  margin-block-start: clamp(2.5rem, 6vh, 4rem);
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+  border: 1px solid var(--rule-2);
+  background: var(--panel);
+}
+
+@media (min-width: 1000px) {
+  .livebar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+}
+
+.livebar__id {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.livebar__id .mono {
+  text-transform: none;
+  letter-spacing: 0.06em;
+  font-size: 0.78rem;
+  color: var(--fg);
+}
+
+.livebar__id .dim {
+  color: var(--fg-dim);
+}
+
+.livebar__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6fbf73;
+  box-shadow: 0 0 0 0 rgba(111, 191, 115, 0.5);
+  animation: pulse 3s var(--ease-io) infinite;
+  flex: none;
+}
+
+.livebar__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1.5rem;
+}
+
+@media (min-width: 620px) {
+  .livebar__metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.livebar__metrics > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  border-block-end: 1px dotted var(--rule-2);
+  padding-block-end: 0.3rem;
+}
+
+.livebar__metrics dt {
+  color: var(--fg-dim);
+}
+
+.livebar__metrics dd {
+  color: var(--fg);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.livebar__link {
+  border-block-end-color: var(--rule-2);
+}
+
+.livebar__link:hover {
+  border-block-end-color: var(--era);
+}
+
+.roles {
+  margin-block-start: clamp(1.5rem, 4vh, 2.4rem);
+}
+
+.roles li {
+  list-style: none;
+}
+
+/* --- one product, ten layers ------------------------------------------- */
+
+.hls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-block-start: clamp(2.5rem, 6vh, 4rem);
+}
+
+@media (min-width: 780px) {
+  .hls {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+}
+
+.hls__brace {
+  display: none;
+  position: relative;
+  border-inline-start: 1px solid var(--era);
+  border-block: 1px solid var(--era);
+  opacity: 0.55;
+}
+
+@media (min-width: 780px) {
+  .hls__brace {
+    display: block;
+  }
+}
+
+.hls__braceLabel {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0.55rem;
+  display: grid;
+  place-items: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: var(--era);
+  white-space: nowrap;
+  letter-spacing: 0.2em;
+}
+
+.hls__rows {
+  list-style: none;
+  border-block-start: 1px solid var(--rule);
+}
+
+.hls__row {
+  display: grid;
+  grid-template-columns: 2rem 0.5rem minmax(0, 1fr);
+  grid-template-areas:
+    "i dot k"
+    ". . v"
+    ". . role";
+  gap: 0.15rem 0.7rem;
+  align-items: baseline;
+  padding-block: 0.85rem;
+  border-block-end: 1px solid var(--rule);
+  transition: background 0.35s var(--ease);
+}
+
+@media (min-width: 780px) {
+  .hls__row {
+    grid-template-columns: 2rem 0.5rem 11rem minmax(0, 1fr) 8rem;
+    grid-template-areas: "i dot k v role";
+    align-items: center;
+  }
+}
+
+.hls__row:hover {
+  background: linear-gradient(90deg, var(--era-lo), transparent 70%);
+}
+
+.hls__i {
+  grid-area: i;
+  color: var(--fg-dim);
+  font-size: 0.62rem;
+}
+
+.hls__dot {
+  grid-area: dot;
+  width: 5px;
+  height: 5px;
+  background: var(--era);
+  transform: rotate(45deg);
+  opacity: 0.8;
+}
+
+.hls__k {
+  grid-area: k;
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.14em;
+}
+
+.hls__v {
+  grid-area: v;
+  color: var(--fg-mute);
+  font-size: var(--t-small);
+}
+
+.hls__role {
+  grid-area: role;
+  color: var(--era);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+}
+
+@media (min-width: 780px) {
+  .hls__role {
+    text-align: end;
+  }
+}
+
+/* ==========================================================================
+   06 — THE CHAIN
+   ========================================================================== */
+
+.chain {
+  list-style: none;
+  margin-block-start: clamp(2rem, 5vh, 3.5rem);
+}
+
+.chain__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.2rem 1rem minmax(0, 1fr);
+  grid-template-areas:
+    "n node need"
+    ". node arrow"
+    ". node led"
+    ". node tags";
+  gap: 0.2rem 0.8rem;
+  padding-block: 1.1rem;
+}
+
+@media (min-width: 900px) {
+  .chain__row {
+    grid-template-columns: 2.2rem 1rem minmax(0, 1fr) 2.2rem minmax(0, 1.05fr);
+    grid-template-areas:
+      "n node need arrow led"
+      ". node tags tags tags";
+    align-items: baseline;
+    gap: 0.4rem 1rem;
+  }
+}
+
+.chain__n {
+  grid-area: n;
+  color: var(--fg-dim);
+  font-size: 0.62rem;
+}
+
+.chain__node {
+  grid-area: node;
+  position: relative;
+  align-self: stretch;
+}
+
+.chain__node::before {
+  content: "";
+  position: absolute;
+  inset-block: -1.1rem;
+  inset-inline-start: 50%;
+  width: 1px;
+  background: var(--rule-2);
+  transform: translateX(-50%);
+}
+
+.chain__row:first-child .chain__node::before {
+  inset-block-start: 0.55em;
+}
+
+.chain__row:last-child .chain__node::before {
+  inset-block-end: calc(100% - 1.1em);
+}
+
+.chain__node::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.42em;
+  inset-inline-start: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--ink);
+  border: 1px solid var(--era);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.chain__need {
+  grid-area: need;
+  color: var(--fg-mute);
+  font-size: var(--t-body);
+}
+
+.chain__arrow {
+  grid-area: arrow;
+  color: var(--era);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.chain__led {
+  grid-area: led;
+  color: var(--fg);
+  font-size: var(--t-h3);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.chain__tags {
+  grid-area: tags;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  margin-block-start: 0.4rem;
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.1em;
+  color: var(--fg-faint);
+}
+
+/* ==========================================================================
+   07 — STACK additions
+   ========================================================================== */
+
+.spine__lead {
+  margin-block-start: 0.9rem;
+  color: var(--fg-dim);
+  font-size: var(--t-small);
+  max-width: 34ch;
+}
+
+.spine__example {
+  display: flex;
+  gap: 0.6rem;
+  margin-block-start: 0.8rem;
+  color: var(--fg);
+  font-size: var(--t-small);
+  line-height: 1.5;
+  max-width: 40ch;
+  min-height: 3em;
+  animation: liftIn 0.45s var(--ease) 110ms both;
+}
+
+.spine__exampleK {
+  color: var(--ember);
+  flex: none;
+}
+
+/* ==========================================================================
+   08 — WHY REBUILD
+   ========================================================================== */
+
+.legacynote {
+  margin-block-start: clamp(2rem, 5vh, 3rem);
+  padding: clamp(1rem, 2.2vw, 1.6rem);
+  border-inline-start: 1px solid var(--era);
+  background: linear-gradient(90deg, var(--era-lo), transparent 75%);
+  color: var(--fg-mute);
+  font-size: var(--t-small);
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+/* ==========================================================================
+   09 — CLIMAX
+   ========================================================================== */
+
+.climax {
+  padding-block: clamp(7rem, 18vh, 13rem);
+  background:
+    radial-gradient(60% 45% at 20% 8%, var(--era-lo), transparent 60%),
+    radial-gradient(70% 60% at 85% 90%, rgba(203, 167, 106, 0.07), transparent 65%);
+}
+
+.climax__eyebrow {
+  margin-block-start: clamp(1.5rem, 4vh, 2.5rem);
+  font-size: clamp(1.25rem, 2.8vw, 2rem);
+  font-style: italic;
+  color: var(--fg-mute);
+  max-width: 30ch;
+}
+
+.climax__title {
+  font-size: clamp(3.4rem, 15vw, 14rem);
+  line-height: 0.84;
+  letter-spacing: -0.06em;
+  font-weight: 500;
+  margin-block: clamp(1rem, 3vh, 2.5rem) clamp(1.5rem, 4vh, 3rem);
+}
+
+.climax__title .maskline {
+  background: linear-gradient(112deg, var(--fg) 28%, var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.climax__body {
+  max-width: 62ch;
+  margin-block-end: clamp(2.5rem, 6vh, 4rem);
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .lab li,
+  .lineage li,
+  .spine__example {
+    animation: none;
+  }
+}
