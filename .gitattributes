@@ -1,0 +1,18 @@
+# The repository stores text as LF. Windows checkouts still get CRLF locally,
+# but nothing churns when the Linux runner builds the same files.
+* text=auto eol=lf
+
+# Binary assets must never be touched.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.mp4 binary
+*.webm binary
+*.woff binary
+*.woff2 binary
+
+# Generated — keep it out of diffs and language stats.
+package-lock.json -diff linguist-generated
