@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
@@ -89,15 +89,17 @@ function pagesArtifacts(): Plugin {
        * right and the browser renders it, but crawlers and link unfurlers take
        * the status at its word, and these URLs are in the sitemap.
        *
+       * Flat "<route>.html", not "<route>/index.html": Pages serves the former
+       * at /route with a plain 200, while a directory makes it 301 to /route/,
+       * costing a redirect on the exact URL the sitemap advertises.
+       *
        * 404.html stays as the backstop for genuinely unknown paths.
        */
       for (const route of ALL_ROUTES) {
         if (route === "/") continue;
-        const dir = resolve(dist, route.slice(1));
-        mkdirSync(dir, { recursive: true });
-        writeFileSync(resolve(dir, "index.html"), withCsp);
+        out(`${route.slice(1)}.html`, withCsp);
       }
-      writeFileSync(resolve(dist, "404.html"), withCsp);
+      out("404.html", withCsp);
 
       out(".nojekyll", "");
 

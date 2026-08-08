@@ -153,14 +153,19 @@ Push to `main`. `.github/workflows/deploy.yml` builds and publishes `dist/`.
 In the repository settings, set **Pages → Build and deployment → Source** to
 **GitHub Actions** once.
 
-The build emits everything Pages needs: a real `index.html` per route,
-`404.html`, `.nojekyll`, `robots.txt` and `sitemap.xml`.
+The build emits everything Pages needs: a `<route>.html` per route, `404.html`,
+`.nojekyll`, `robots.txt` and `sitemap.xml`.
 
 **Adding a route means adding it to `ALL_ROUTES` in `vite.config.ts`** (and to
 `ROUTES` too, unless it should stay out of the sitemap). Pages has no rewrite
 rules: a path with no file behind it falls through to `404.html`, which renders
 correctly but answers HTTP 404. Browsers do not care, crawlers and link
 unfurlers do.
+
+The files are flat (`unchaos.html`), not directories (`unchaos/index.html`),
+because Pages serves the flat form at `/unchaos` with a plain 200 while the
+directory form 301s to `/unchaos/` — a redirect on the exact URL the sitemap
+advertises.
 
 ### The domain
 
