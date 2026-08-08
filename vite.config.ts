@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
@@ -7,6 +7,8 @@ import siteConfig from "./site.config.json";
 
 const ORIGIN = siteConfig.url.replace(/\/$/, "");
 const ROUTES = ["/", "/unchaos", "/systems"]; // /wishlist stays out of the index
+/** Every real route, index or not. Each one gets its own HTML file. */
+const ALL_ROUTES = [...ROUTES, "/wishlist"];
 
 /** Refuse to emit a CNAME for anything that is not a plain hostname. */
 const HOSTNAME = /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$/i;
@@ -52,8 +54,9 @@ function cspFor(html: string): string {
  *
  * - index.html gets the real origin substituted for __SITE_URL__ and a CSP
  *   whose script hashes are computed from the final HTML
- * - 404.html mirrors index.html, which is how Pages serves deep links for an
- *   SPA (it has no rewrite rules, but it does serve 404.html for unknown paths)
+ * - every route gets its own <route>/index.html, so Pages answers a deep link
+ *   with 200 instead of the 404 an SPA fallback would produce
+ * - 404.html still mirrors index.html, to catch anything not in that list
  * - robots.txt + sitemap.xml are generated from the same origin
  * - .nojekyll stops Pages from swallowing files that start with an underscore
  * - CNAME is written only once a valid custom domain is configured
@@ -79,6 +82,21 @@ function pagesArtifacts(): Plugin {
           `${charset}\n    <meta http-equiv="Content-Security-Policy" content="${cspFor(html)}" />`,
       );
       writeFileSync(indexPath, withCsp);
+
+      /*
+       * A real file per route. Without these, Pages has no rewrite rules, falls
+       * through to 404.html and answers a deep link with HTTP 404 — the body is
+       * right and the browser renders it, but crawlers and link unfurlers take
+       * the status at its word, and these URLs are in the sitemap.
+       *
+       * 404.html stays as the backstop for genuinely unknown paths.
+       */
+      for (const route of ALL_ROUTES) {
+        if (route === "/") continue;
+        const dir = resolve(dist, route.slice(1));
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(resolve(dir, "index.html"), withCsp);
+      }
       writeFileSync(resolve(dist, "404.html"), withCsp);
 
       out(".nojekyll", "");
