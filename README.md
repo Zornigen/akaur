@@ -161,17 +161,27 @@ Pages has no rewrite rules), `.nojekyll`, `robots.txt` and `sitemap.xml`.
 `site.config.json` at the repo root is the single source of truth:
 
 ```json
-{ "url": "https://alexkaur.dev", "domain": "" }
+{ "url": "https://akaur.net", "domain": "akaur.net" }
 ```
 
-- `url` feeds canonical links, OG tags, JSON-LD and the sitemap. It is currently
-  a **placeholder** — change it to the real origin before going public.
-- `domain` stays empty until a custom domain is bought and its DNS points at
-  GitHub Pages. Set it to the bare host (`alexkaur.dev`) and the build starts
-  emitting `dist/CNAME`. Writing a CNAME for a domain you do not control breaks
-  the Pages deployment, which is why it is opt-in.
+- `url` feeds canonical links, OG tags, JSON-LD and the sitemap.
+- `domain` is the bare host written into `dist/CNAME` on every build. It has to
+  match the domain set under **Settings → Pages → Custom domain**, or the next
+  deploy silently unsets it there.
 
-Deploying to `username.github.io/repo` instead of a custom domain also needs
+The apex is the canonical origin. DNS lives at the registrar:
+
+| Type  | Host  | Value                                                       |
+| ----- | ----- | ----------------------------------------------------------- |
+| A     | `@`   | `185.199.108.153` `.109.153` `.110.153` `.111.153` (all four) |
+| AAAA  | `@`   | `2606:50c0:8000::153` `:8001::153` `:8002::153` `:8003::153`  |
+| CNAME | `www` | `zornigen.github.io.`                                        |
+
+The `www` record is optional but worth having: GitHub redirects it to the apex,
+so a typed `www.` never dead-ends. Once the records resolve, tick **Enforce
+HTTPS** — the certificate is issued by GitHub and needs DNS live first.
+
+Deploying to `username.github.io/repo` instead would need `domain: ""` and
 `base: "/repo/"` in `vite.config.ts`.
 
 ## SEO without a server
