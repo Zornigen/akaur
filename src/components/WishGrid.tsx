@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { categories, wantLabel, wishItems, type CategoryId } from "@/content/wishlist";
+import { WishMark } from "@/components/WishMark";
 import { useT } from "@/i18n";
 import { ui } from "@/i18n/ui";
 
@@ -54,7 +55,7 @@ export function WishGrid() {
                   <img src={item.image} alt="" loading="lazy" decoding="async" />
                 ) : (
                   <span className="wish__glyph" aria-hidden="true">
-                    {name.trim().charAt(0).toUpperCase()}
+                    <WishMark category={item.category} />
                   </span>
                 )}
                 {category && <span className="wish__cat mono">{t(category.label)}</span>}
@@ -71,14 +72,19 @@ export function WishGrid() {
               </div>
 
               <div className="wish__foot">
-                <span className="wish__want">
-                  <span className="wish__pips" aria-hidden="true">
-                    {[1, 2, 3].map((p) => (
-                      <span key={p} data-on={p <= item.want || undefined} />
-                    ))}
+                {/* no meter until a want level is actually set — better than inventing one */}
+                {item.want ? (
+                  <span className="wish__want">
+                    <span className="wish__pips" aria-hidden="true">
+                      {[1, 2, 3].map((p) => (
+                        <span key={p} data-on={p <= item.want! || undefined} />
+                      ))}
+                    </span>
+                    <span className="mono">{t(wantLabel[item.want])}</span>
                   </span>
-                  <span className="mono">{t(wantLabel[item.want])}</span>
-                </span>
+                ) : (
+                  <span />
+                )}
 
                 <span className="wish__price mono">{item.price ?? t(ui.wish.noPrice)}</span>
               </div>
